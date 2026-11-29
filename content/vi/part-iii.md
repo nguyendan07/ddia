@@ -1,6 +1,4 @@
 ---
-draft: true
-book_status: draft
 translationKey: ddia-v2-part-iii
 title: Dữ liệu dẫn xuất
 book_kind: part
@@ -10,68 +8,68 @@ weight: 300
 breadcrumbs: false
 ---
 
-在本书的 [第一部分](/part-i) 和 [第二部分](/part-ii) 中，我们自底向上地把所有关于分布式数据库的主要考量都过了一遍。从数据在磁盘上的布局，一直到出现故障时分布式系统一致性的局限。
+Trong [Phần I](/part-i) và [Phần II](/part-ii) của cuốn sách, ta đã đi từ dưới lên để gom đủ mọi cân nhắc chính khi xây dựng một cơ sở dữ liệu phân tán, từ cách bố trí dữ liệu trên đĩa cho đến những giới hạn của tính nhất quán trong hệ phân tán khi có lỗi xảy ra.
 
-现实世界中的数据系统往往更为复杂。大型应用程序经常需要以多种方式访问和处理数据，没有一个数据库可以同时满足所有这些不同的需求。因此应用程序通常组合使用多种组件：数据存储、索引、缓存、分析系统等等，并实现在这些组件中移动数据的机制。
+Hệ thống dữ liệu trong thực tế thường phức tạp hơn thế. Một ứng dụng lớn thường cần truy cập và xử lý dữ liệu theo nhiều cách, và không có cơ sở dữ liệu nào đáp ứng được đồng thời mọi nhu cầu đó. Vì vậy ứng dụng thường kết hợp nhiều thành phần: kho dữ liệu, *chỉ mục* (*index*), cache, hệ thống phân tích, v.v., rồi tự xây các cơ chế để chuyển dữ liệu qua lại giữa chúng.
 
-本书的最后一部分，会研究将多个不同数据系统（可能有着不同数据模型，并针对不同的访问模式进行优化）集成为一个协调一致的应用架构时，会遇到的问题。软件供应商经常会忽略这一方面的生态建设，并声称他们的产品能够满足你的所有需求。在现实世界中，集成不同的系统是实际应用中最重要的事情之一。
+Phần cuối của cuốn sách sẽ xem xét các vấn đề khi tích hợp nhiều hệ thống dữ liệu khác nhau (có thể dùng mô hình dữ liệu khác nhau và được tối ưu cho các mẫu truy cập khác nhau) thành một kiến trúc ứng dụng thống nhất. Các nhà cung cấp phần mềm thường bỏ qua khía cạnh này của việc xây dựng hệ thống và tuyên bố sản phẩm của họ đáp ứng mọi nhu cầu của bạn. Trong thực tế, tích hợp các hệ thống rời rạc là một trong những việc quan trọng nhất của một ứng dụng thực tế.
 
 <a id="记录系统和派生数据系统"></a>
 
 <a id="权威记录系统和衍生数据系统"></a>
 
-## 记录系统和衍生数据系统
+## Hệ thống ghi nhận gốc và hệ thống dữ liệu dẫn xuất
 
-从高层次上看，存储和处理数据的系统可以分为两大类：
+Nhìn ở mức cao, các hệ thống lưu trữ và xử lý dữ liệu có thể chia thành hai loại lớn:
 
-记录系统（System of record）
-: *记录系统*，也被称为 *权威数据源（source of truth）*，持有数据的权威版本。当新的数据进入时（例如，用户输入）首先会记录在这里。
- 每个事实正正好好表示一次（表示通常是 *规范化的*，即 normalized）。如果其他系统和 *记录系统* 之间存在任何差异，那么记录系统中的值是正确的（根据定义）。
+*Hệ thống ghi nhận gốc* (*system of record*)
+: *Hệ thống ghi nhận gốc*, còn gọi là *nguồn sự thật* (*source of truth*), giữ phiên bản có thẩm quyền của dữ liệu. Khi dữ liệu mới đi vào (ví dụ do người dùng nhập), nó được ghi ở đây trước tiên.
+ Mỗi sự kiện được biểu diễn đúng một lần (cách biểu diễn thường là *chuẩn hóa* (*normalized*)). Nếu có bất kỳ khác biệt nào giữa các hệ thống khác và hệ thống ghi nhận gốc, thì giá trị trong hệ thống ghi nhận gốc là đúng (theo định nghĩa).
 
-衍生数据系统（Derived data systems）
-: *衍生系统* 中的数据，通常是另一个系统中的现有数据以某种方式进行转换或处理的结果。如果丢失衍生数据，可以从原始来源重新创建。
- 典型的例子是 *缓存（cache）*：如果数据在缓存中，就可以由缓存提供服务；如果缓存不包含所需数据，则降级由底层数据库提供。非规范化的值，索引和物化视图亦属此类。在推荐系统中，预测汇总数据通常派生自用户日志。
+*Hệ thống dữ liệu dẫn xuất* (*derived data system*)
+: Dữ liệu trong một *hệ thống dẫn xuất* thường là kết quả của việc biến đổi hoặc xử lý, theo cách nào đó, dữ liệu có sẵn trong một hệ thống khác. Nếu mất dữ liệu dẫn xuất, ta có thể tạo lại nó từ nguồn gốc.
+ Ví dụ điển hình là cache: nếu dữ liệu có trong cache thì cache phục vụ; nếu cache không chứa dữ liệu cần thiết thì chuyển xuống cơ sở dữ liệu bên dưới. Các giá trị *phi chuẩn hóa* (*denormalized*), chỉ mục và *khung nhìn vật chất hóa* (*materialized view*) cũng thuộc loại này. Trong hệ thống gợi ý, dữ liệu tổng hợp dự đoán thường được dẫn xuất từ nhật ký của người dùng.
 
-从技术上讲，衍生数据是 *冗余的（redundant）*，因为它重复了已有的信息。但是衍生数据对于获得良好的只读查询性能通常是至关重要的。它通常是非规范化的。可以从单个源头派生出多个不同的数据集，使你能从不同的 “视角” 洞察数据。
+Về mặt kỹ thuật, dữ liệu dẫn xuất là *dư thừa* (*redundant*) vì nó lặp lại thông tin đã có. Nhưng dữ liệu dẫn xuất thường rất quan trọng để đạt hiệu năng truy vấn chỉ đọc tốt. Nó thường là phi chuẩn hóa. Có thể dẫn xuất nhiều tập dữ liệu khác nhau từ một nguồn duy nhất, giúp bạn nhìn dữ liệu từ các “góc nhìn” khác nhau.
 
-并不是所有的系统都在其架构中明确区分 *记录系统* 和 *衍生数据系统*，但是这是一种有用的区分方式，因为它明确了系统中的数据流：系统的哪一部分具有哪些输入和哪些输出，以及它们如何相互依赖。
+Không phải hệ thống nào cũng phân biệt rõ *hệ thống ghi nhận gốc* và *hệ thống dữ liệu dẫn xuất* trong kiến trúc của mình, nhưng đây là một cách phân biệt hữu ích, vì nó làm rõ luồng dữ liệu trong hệ thống: phần nào của hệ thống có những đầu vào và đầu ra nào, và chúng phụ thuộc vào nhau ra sao.
 
-大多数数据库，存储引擎和查询语言，本质上既不是记录系统也不是衍生系统。数据库只是一个工具：如何使用它取决于你自己。*记录系统和衍生数据系统之间的区别不在于工具，而在于应用程序中的使用方式。*
+Hầu hết cơ sở dữ liệu, *engine lưu trữ* và ngôn ngữ truy vấn về bản chất không phải hệ thống ghi nhận gốc cũng không phải hệ thống dẫn xuất. Cơ sở dữ liệu chỉ là một công cụ: dùng nó thế nào là tùy bạn. *Sự khác biệt giữa hệ thống ghi nhận gốc và hệ thống dữ liệu dẫn xuất nằm ở cách dùng trong ứng dụng, không nằm ở công cụ.*
 
-通过梳理数据的派生关系，可以清楚地理解一个令人困惑的系统架构。这将贯穿本书的这一部分。
+Bằng cách lần theo quan hệ dẫn xuất của dữ liệu, ta có thể hiểu rõ một kiến trúc hệ thống đang gây rối. Ý tưởng này sẽ xuyên suốt phần này của cuốn sách.
 
-## 章节概述
+## Tổng quan các chương
 
-我们将从 [第十一章](/ch11) 开始，研究例如 MapReduce 这样 *面向批处理（batch-oriented）* 的数据流系统。对于建设大规模数据系统，我们将看到，它们提供了优秀的工具和思想。
-[第十二章](/ch12) 将把这些思想应用到 *流式数据（data streams）* 中，使我们能用更低的延迟完成同样的任务。[第十三章](/ch13) 将探讨如何使用这些工具来构建可靠、可伸缩和可维护的应用。[第十四章](/ch14) 将以伦理、隐私与社会影响为主题，为全书收束。
+Ta sẽ bắt đầu từ [Chương 11](/ch11), xem xét các hệ thống dataflow *hướng xử lý theo lô* (*batch-oriented*) như MapReduce. Ta sẽ thấy chúng cung cấp những công cụ và ý tưởng xuất sắc để xây dựng các hệ thống dữ liệu quy mô lớn.
+[Chương 12](/ch12) sẽ áp dụng các ý tưởng này vào *luồng dữ liệu* (*data stream*), cho phép làm cùng việc với độ trễ thấp hơn. [Chương 13](/ch13) sẽ bàn về cách dùng các công cụ này để xây dựng ứng dụng đáng tin cậy, có khả năng mở rộng và dễ bảo trì. [Chương 14](/ch14) khép lại cuốn sách với chủ đề đạo đức, quyền riêng tư và tác động xã hội.
 
 
-## 索引
+## Mục lục
 
-## [11. 批处理](/ch11)
-- [使用 Unix 工具的批处理](/ch11#sec_batch_unix)
-- [分布式系统中的批处理](/ch11#sec_batch_distributed)
-- [批处理模型](/ch11#id431)
-- [批处理用例](/ch11#sec_batch_output)
-- [本章小结](/ch11#id292)
-- [参考文献](/ch11#references)
+## [11. Xử lý theo lô](/ch11)
+- [Xử lý theo lô với công cụ Unix](/ch11#sec_batch_unix)
+- [Xử lý theo lô trong hệ phân tán](/ch11#sec_batch_distributed)
+- [Mô hình xử lý theo lô](/ch11#id431)
+- [Các trường hợp sử dụng xử lý theo lô](/ch11#sec_batch_output)
+- [Tóm tắt](/ch11#id292)
+- [Tài liệu tham khảo](/ch11#references)
 
-## [12. 流处理](/ch12)
-- [传递事件流](/ch12#sec_stream_transmit)
-- [数据库与流](/ch12#sec_stream_databases)
-- [流处理](/ch12#sec_stream_processing)
-- [本章小结](/ch12#id332)
-- [参考文献](/ch12#references)
+## [12. Xử lý luồng](/ch12)
+- [Truyền luồng sự kiện](/ch12#sec_stream_transmit)
+- [Cơ sở dữ liệu và luồng](/ch12#sec_stream_databases)
+- [Xử lý luồng](/ch12#sec_stream_processing)
+- [Tóm tắt](/ch12#id332)
+- [Tài liệu tham khảo](/ch12#references)
 
-## [13. 流式系统的哲学](/ch13)
-- [数据集成](/ch13#sec_future_integration)
-- [分拆数据库](/ch13#sec_future_unbundling)
-- [追求正确性](/ch13#sec_future_correctness)
-- [本章小结](/ch13#id367)
-- [参考文献](/ch13#references)
+## [13. Triết lý của hệ thống xử lý luồng](/ch13)
+- [Tích hợp dữ liệu](/ch13#sec_future_integration)
+- [Tách rời cơ sở dữ liệu](/ch13#sec_future_unbundling)
+- [Hướng tới tính đúng đắn](/ch13#sec_future_correctness)
+- [Tóm tắt](/ch13#id367)
+- [Tài liệu tham khảo](/ch13#references)
 
-## [14. 做正确的事情](/ch14)
-- [预测分析](/ch14#id369)
-- [隐私与追踪](/ch14#id373)
-- [总结](/ch14#id594)
-- [参考文献](/ch14#references)
+## [14. Làm điều đúng đắn](/ch14)
+- [Phân tích dự đoán](/ch14#id369)
+- [Quyền riêng tư và theo dõi](/ch14#id373)
+- [Tổng kết](/ch14#id594)
+- [Tài liệu tham khảo](/ch14#references)
