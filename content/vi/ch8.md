@@ -334,7 +334,7 @@ Mọi phiên bản của một dòng được lưu trong cùng một heap của 
 
 #### Quy tắc hiển thị để quan sát snapshot nhất quán {#sec_transactions_mvcc_visibility}
 
-Khi giao dịch đọc cơ sở dữ liệu, hệ thống dựa vào ID giao dịch để quyết định phiên bản dòng nào nhìn thấy được, phiên bản nào không. Nếu định nghĩa cẩn thận các quy tắc hiển thị, cơ sở dữ liệu có thể trình bày một snapshot nhất quán cho ứng dụng. Cách làm đại thể như sau[^43] :
+Khi giao dịch đọc cơ sở dữ liệu, hệ thống dựa vào ID giao dịch để quyết định phiên bản dòng nào nhìn thấy được, phiên bản nào không. Nếu định nghĩa cẩn thận các quy tắc hiển thị, cơ sở dữ liệu có thể trình bày một snapshot nhất quán cho ứng dụng. Cách làm đại thể như sau:[^43]
 
 1. Khi mỗi giao dịch bắt đầu, cơ sở dữ liệu liệt kê mọi giao dịch khác đang chạy lúc đó (chưa commit hoặc abort). Mọi thao tác ghi của các giao dịch này đều bị bỏ qua, dù về sau chúng commit. Nhờ vậy ta thấy một snapshot nhất quán, không bị ảnh hưởng bởi các giao dịch khác commit sau đó.
 2. Mọi thao tác ghi của giao dịch có ID muộn hơn (tức khởi động sau khi giao dịch hiện tại bắt đầu, nên không nằm trong danh sách giao dịch đang chạy ở trên) đều bị bỏ qua, bất kể chúng đã commit hay chưa.
