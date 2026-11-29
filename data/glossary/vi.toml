@@ -3972,3 +3972,11 @@ vi = "khả năng chịu lỗi"
 [[term]]
 en = "processing time"
 vi = "thời gian xử lý"
+
+[[term]]
+en = "unbundling"
+vi = "tách rời"
+
+[[term]]
+en = "observer pattern"
+vi = "mẫu quan sát"
