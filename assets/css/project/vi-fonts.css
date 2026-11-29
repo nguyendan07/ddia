@@ -44,6 +44,12 @@
 
 :root:lang(vi) {
   --td-body-font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* OINK mặc định: ui=Inter, display/brand=Chakra Petch, meta=IBM Plex Mono -> ép hết sang Geist (trừ code). */
+  --td-ui-font-family: var(--td-body-font-family);
+  --td-display-font-family: var(--td-body-font-family);
+  --td-brand-font-family: var(--td-body-font-family);
+  --td-meta-font-family: var(--td-body-font-family);
+  --bs-body-font-family: var(--td-body-font-family);
   --td-heading-font-family: 'Fraunces', 'Newsreader', 'Source Serif 4', 'Literata', 'Lora', Georgia, serif;
   --ddia-serif: var(--td-heading-font-family);
 }
