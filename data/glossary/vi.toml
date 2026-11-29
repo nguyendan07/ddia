@@ -3819,3 +3819,156 @@ vi = "truy vấn ad hoc"
 [[term]]
 en = "embedding"
 vi = "vector nhúng"
+
+[[term]]
+en = "dead letter queue"
+vi = "dead letter queue"
+keep = true
+note = "Quen dùng nguyên gốc; 'hàng đợi thư chết' ít gặp."
+
+[[term]]
+en = "DLQ"
+vi = "DLQ"
+keep = true
+abbr = "Dead Letter Queue"
+note = "Từ viết tắt chuẩn, không dịch."
+
+[[term]]
+en = "change data capture"
+vi = "change data capture"
+keep = true
+note = "Giữ nguyên gốc, viết tắt CDC."
+
+[[term]]
+en = "log compaction"
+vi = "log compaction"
+keep = true
+note = "Thuật ngữ của Kafka; giữ nguyên."
+
+[[term]]
+en = "outbox pattern"
+vi = "outbox pattern"
+keep = true
+note = "Tên mẫu thiết kế; giữ nguyên."
+
+[[term]]
+en = "changelog"
+vi = "changelog"
+keep = true
+note = "Quen dùng nguyên gốc trong giới DEV."
+
+[[term]]
+en = "sink"
+vi = "sink"
+keep = true
+note = "Đích nhận dữ liệu của pipeline; giữ nguyên."
+
+[[term]]
+en = "CQRS"
+vi = "CQRS"
+keep = true
+abbr = "Command Query Responsibility Segregation"
+note = "Từ viết tắt chuẩn, không dịch."
+
+[[term]]
+en = "command query responsibility segregation"
+vi = "phân tách trách nhiệm lệnh và truy vấn"
+
+[[term]]
+en = "excision"
+vi = "excision"
+keep = true
+note = "Thuật ngữ của Datomic (xóa hẳn dữ liệu khỏi lịch sử); giữ nguyên."
+
+[[term]]
+en = "shunning"
+vi = "shunning"
+keep = true
+note = "Thuật ngữ của Fossil (loại bỏ nội dung khỏi lịch sử); giữ nguyên."
+
+[[term]]
+en = "crypto-shredding"
+vi = "crypto-shredding"
+keep = true
+note = "Quen dùng nguyên gốc trong giới DEV."
+
+[[term]]
+en = "job"
+vi = "job"
+keep = true
+note = "Quen dùng nguyên gốc trong giới DEV."
+
+[[term]]
+en = "complex event processing"
+vi = "xử lý sự kiện phức hợp"
+
+[[term]]
+en = "CEP"
+vi = "CEP"
+keep = true
+abbr = "Complex Event Processing"
+note = "Từ viết tắt chuẩn, không dịch."
+
+[[term]]
+en = "complex event"
+vi = "sự kiện phức hợp"
+
+[[term]]
+en = "incremental view maintenance"
+vi = "bảo trì khung nhìn gia tăng"
+
+[[term]]
+en = "IVM"
+vi = "IVM"
+keep = true
+abbr = "Incremental View Maintenance"
+note = "Từ viết tắt chuẩn, không dịch."
+
+[[term]]
+en = "straggler event"
+vi = "sự kiện đến muộn"
+
+[[term]]
+en = "enrich"
+vi = "làm giàu"
+
+[[term]]
+en = "slowly changing dimension"
+vi = "chiều thay đổi chậm"
+
+[[term]]
+en = "SCD"
+vi = "SCD"
+keep = true
+abbr = "Slowly Changing Dimension"
+note = "Từ viết tắt chuẩn, không dịch."
+
+[[term]]
+en = "microbatching"
+vi = "microbatching"
+keep = true
+note = "Giữ nguyên gốc."
+
+[[term]]
+en = "checkpoint"
+vi = "checkpoint"
+keep = true
+note = "Quen dùng nguyên gốc trong giới DEV."
+
+[[term]]
+en = "barrier"
+vi = "barrier"
+keep = true
+note = "Quen dùng nguyên gốc trong giới DEV."
+
+[[term]]
+en = "self-join"
+vi = "phép tự nối"
+
+[[term]]
+en = "fault tolerance"
+vi = "khả năng chịu lỗi"
+
+[[term]]
+en = "processing time"
+vi = "thời gian xử lý"
