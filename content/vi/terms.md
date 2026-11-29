@@ -1,6 +1,4 @@
 ---
-draft: true
-book_status: draft
 translationKey: ddia-v2-terms
 title: Bảng thuật ngữ Anh–Việt
 book_kind: glossary

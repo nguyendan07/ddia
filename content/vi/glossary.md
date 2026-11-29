@@ -1,6 +1,4 @@
 ---
-draft: true
-book_status: draft
 translationKey: ddia-v2-glossary
 title: Thuật ngữ
 book_kind: glossary
@@ -8,258 +6,259 @@ weight: 500
 breadcrumbs: false
 ---
 
-> 请注意：本术语表的定义刻意保持简短，旨在传达核心概念，而非覆盖术语的全部细节。更多内容请参阅正文对应章节。
 
-### 异步（asynchronous）
+> Lưu ý: các định nghĩa trong bảng thuật ngữ này được cố ý viết ngắn gọn, chỉ nhằm truyền đạt ý chính chứ không bao quát mọi sắc thái của thuật ngữ. Muốn biết thêm chi tiết, hãy theo các tham chiếu để đọc phần tương ứng trong nội dung chính.
 
-不等待某件事完成（例如通过网络把数据发送到另一个节点），且不假设它会在多长时间内完成。参见“[同步复制与异步复制](/ch6#sec_replication_sync_async)”、“[同步网络与异步网络](/ch9#sec_distributed_sync_networks)”和“[系统模型与现实](/ch9#sec_distributed_system_model)”。
+### bất đồng bộ (asynchronous)
 
-### 原子（atomic）
+Không chờ một việc hoàn tất (ví dụ gửi dữ liệu qua mạng đến một node khác) và không đưa ra giả định nào về thời gian việc đó kéo dài. Xem “[Sao chép đồng bộ và bất đồng bộ](/ch6#sec_replication_sync_async)”, “[Mạng đồng bộ và mạng bất đồng bộ](/ch9#sec_distributed_sync_networks)” và “[Mô hình hệ thống và thực tế](/ch9#sec_distributed_system_model)”.
 
-1. 在并发语境下：指一个操作看起来在某个单一时刻生效，其他并发进程不会看到它处于“半完成”状态。另见 *isolation*。
-2. 在事务语境下：指一组写入要么全部提交、要么全部回滚，即使发生故障也不例外。参见“[原子性](/ch8#sec_transactions_acid_atomicity)”和“[两阶段提交（2PC）](/ch8#sec_transactions_2pc)”。
+### nguyên tử (atomic)
 
-### 背压（backpressure）
+1. Trong ngữ cảnh đồng thời: mô tả một thao tác có vẻ như có hiệu lực tại một thời điểm duy nhất, nên tiến trình đồng thời khác không bao giờ thấy nó ở trạng thái “làm dở”. Xem thêm *isolation*.
+2. Trong ngữ cảnh giao dịch: gom một tập thao tác ghi lại sao cho hoặc tất cả được commit, hoặc tất cả bị rollback, kể cả khi có sự cố. Xem “[Tính nguyên tử](/ch8#sec_transactions_acid_atomicity)” và “[Commit hai pha (2PC)](/ch8#sec_transactions_2pc)”.
 
-当接收方跟不上时，强制发送方降速。也称为 *flow control*。参见“[当过载系统无法恢复时](/ch2#sidebar_metastable)”。
+### backpressure
 
-### 批处理（batch process）
+Buộc bên gửi dữ liệu phải chậm lại khi bên nhận không theo kịp. Còn gọi là *kiểm soát luồng* (*flow control*). Xem “[Khi hệ thống quá tải không thể phục hồi](/ch2#sidebar_metastable)”.
 
-以一个固定（通常较大）数据集为输入、产出另一份数据且不修改输入的计算。参见[第 11 章](/ch11#ch_batch)。
+### xử lý theo lô (batch process)
 
-### 有界（bounded）
+Một phép tính nhận vào một tập dữ liệu cố định (thường rất lớn) và tạo ra dữ liệu khác, mà không sửa đổi đầu vào. Xem [Chương 11](/ch11#ch_batch).
 
-具有已知上限或大小。例如可用于描述网络延迟（参见“[超时和无界延迟](/ch9#sec_distributed_queueing)”）和数据集（参见[第 12 章](/ch12#ch_stream)导言）。
+### có giới hạn (bounded)
 
-### 拜占庭故障（Byzantine fault）
+Có giới hạn trên hoặc kích thước đã biết. Ví dụ dùng khi nói về độ trễ mạng (xem “[Timeout và độ trễ không giới hạn](/ch9#sec_distributed_queueing)”) và tập dữ liệu (xem phần mở đầu [Chương 12](/ch12#ch_stream)).
 
-节点以任意错误方式行为，例如向不同节点发送相互矛盾或恶意消息。参见“[拜占庭故障](/ch9#sec_distributed_byzantine)”。
+### lỗi Byzantine (Byzantine fault)
 
-### 缓存（cache）
+Một node hoạt động sai theo cách tùy ý, chẳng hạn gửi cho các node khác những thông điệp mâu thuẫn hoặc độc hại. Xem “[Lỗi Byzantine](/ch9#sec_distributed_byzantine)”.
 
-通过记住近期访问数据来加速后续读取的组件。缓存通常不完整：若未命中，需要回源到更慢但完整的底层数据存储。
+### cache
 
-### CAP 定理（CAP theorem）
+Thành phần ghi nhớ dữ liệu vừa được truy cập để tăng tốc các lần đọc sau. Cache thường không đầy đủ: nếu không có dữ liệu trong cache (cache miss), ta phải lấy từ hệ thống lưu trữ nền chậm hơn nhưng có bản đầy đủ.
 
-一个在实践中经常被误解、且不太有直接指导价值的理论结果。参见“[CAP 定理](/ch10#the-cap-theorem)”。
+### định lý CAP (CAP theorem)
 
-### 因果关系（causality）
+Một kết quả lý thuyết thường bị hiểu sai và ít có giá trị chỉ dẫn trực tiếp trong thực tế. Xem “[Định lý CAP](/ch10#the-cap-theorem)”.
 
-当一件事“先于”另一件事发生时产生的事件依赖关系。例如后续事件对先前事件的响应、建立在先前事件之上，或必须结合先前事件理解。参见 [“先发生”关系与并发](/ch6#sec_replication_happens_before)。
+### quan hệ nhân quả (causality)
 
-### 共识（consensus）
+Sự phụ thuộc giữa các sự kiện phát sinh khi việc này “xảy ra trước” việc kia. Ví dụ: sự kiện sau là phản hồi cho sự kiện trước, xây dựng trên sự kiện trước, hoặc phải được hiểu dựa trên sự kiện trước. Xem “[Quan hệ “xảy ra trước” và tính đồng thời](/ch6#sec_replication_happens_before)”.
 
-分布式计算中的基本问题：让多个节点就某件事达成一致（例如谁是领导者）。这比直觉上要困难得多。参见“[共识](/ch10#sec_consistency_consensus)”。
+### đồng thuận (consensus)
 
-### 数据仓库（data warehouse）
+Bài toán cơ bản trong tính toán phân tán: khiến nhiều node thống nhất về một điều gì đó (ví dụ ai là leader). Bài toán này khó hơn nhiều so với trực giác. Xem “[Đồng thuận](/ch10#sec_consistency_consensus)”.
 
-将多个 OLTP 系统的数据汇总并整理后，用于分析场景的数据库。参见“[数据仓库](/ch1#sec_introduction_dwh)”。
+### kho dữ liệu (data warehouse)
 
-### 声明式（declarative）
+Cơ sở dữ liệu tổng hợp và chuẩn bị dữ liệu từ nhiều hệ thống OLTP để dùng cho mục đích phân tích. Xem “[Kho dữ liệu](/ch1#sec_introduction_dwh)”.
 
-描述“想要什么性质”，而非“如何一步步实现”。在数据库查询中，优化器接收声明式查询并决定最佳执行方式。参见“[术语：声明式查询语言](/ch3)”。
+### khai báo (declarative)
 
-### 反规范化（denormalize）
+Mô tả tính chất mong muốn, chứ không mô tả từng bước để đạt được. Với truy vấn cơ sở dữ liệu, trình tối ưu hóa nhận truy vấn khai báo rồi quyết định cách thực thi tốt nhất. Xem “[Thuật ngữ: ngôn ngữ truy vấn khai báo](/ch3)”.
 
-在已规范化数据集中引入一定冗余（常见形式为缓存或索引）以换取更快读取。反规范化值可看作预计算结果，类似物化视图。参见“[规范化、反规范化与连接](/ch3#sec_datamodels_normalization)”。
+### phi chuẩn hóa (denormalize)
+
+Đưa một mức dư thừa nhất định vào tập dữ liệu đã *chuẩn hóa* (*normalized*), thường dưới dạng cache hoặc chỉ mục, để đọc nhanh hơn. Giá trị phi chuẩn hóa có thể xem như kết quả tính trước, tương tự materialized view. Xem “[Chuẩn hóa, phi chuẩn hóa và phép nối](/ch3#sec_datamodels_normalization)”.
 
 <a id="派生数据derived-data"></a>
 
-### 衍生数据（derived data）
+### dữ liệu dẫn xuất (derived data)
 
-通过可重复流程由其他数据生成的数据集，必要时可重新计算。通常用于加速某类读取。索引、缓存、物化视图都属于衍生数据。参见“[记录系统与衍生数据](/ch1#sec_introduction_derived)”。
+Tập dữ liệu được tạo ra từ dữ liệu khác qua một quy trình lặp lại được, và có thể tính lại nếu cần. Thường dùng để tăng tốc một kiểu đọc dữ liệu nào đó. Chỉ mục, cache và materialized view đều là dữ liệu dẫn xuất. Xem “[Hệ thống ghi nhận gốc và dữ liệu dẫn xuất](/ch1#sec_introduction_derived)”.
 
-### 确定性（deterministic）
+### tất định (deterministic)
 
-一个函数在相同输入下总产生相同输出，不依赖随机数、当前时间、网络交互等不可预测因素。参见“[确定性的力量](/ch9#sidebar_distributed_determinism)”。
+Mô tả một hàm luôn cho cùng đầu ra khi nhận cùng đầu vào, nghĩa là không phụ thuộc vào số ngẫu nhiên, thời gian hiện tại, giao tiếp mạng hay các yếu tố khó đoán khác. Xem “[Sức mạnh của tính tất định](/ch9#sidebar_distributed_determinism)”.
 
-### 分布式（distributed）
+### phân tán (distributed)
 
-系统在多个通过网络连接的节点上运行。其典型特征是 *部分失效*：一部分坏了，另一部分仍在工作，而软件往往难以精确知道哪里坏了。参见“[故障与部分失效](/ch9#sec_distributed_partial_failure)”。
+Hệ thống chạy trên nhiều node nối với nhau qua mạng. Đặc trưng của nó là *hỏng hóc từng phần* (*partial failure*): một phần hỏng trong khi phần khác vẫn chạy, và phần mềm thường không thể biết chính xác chỗ nào hỏng. Xem “[Sự cố và hỏng hóc từng phần](/ch9#sec_distributed_partial_failure)”.
 
-### 持久性（durable）
+### bền vững (durable)
 
-以你相信不会丢失的方式存储数据，即使发生各种故障。参见“[持久性](/ch8#durability)”。
+Lưu dữ liệu theo cách mà ta tin là sẽ không bị mất, dù xảy ra đủ loại sự cố. Xem “[Tính bền vững](/ch8#durability)”.
 
 ### ETL
 
-Extract-Transform-Load（提取-转换-加载）：从源数据库抽取数据，转成更适合分析查询的形式，再加载到数据仓库或批处理系统。参见“[数据仓库](/ch1#sec_introduction_dwh)”。
+Extract-Transform-Load (trích xuất, biến đổi, nạp): trích dữ liệu từ cơ sở dữ liệu nguồn, biến đổi thành dạng phù hợp hơn cho truy vấn phân tích, rồi nạp vào kho dữ liệu hoặc hệ thống xử lý theo lô. Xem “[Kho dữ liệu](/ch1#sec_introduction_dwh)”.
 
-### 故障切换（failover）
+### failover
 
-在单主系统中，将领导者角色从一个节点切到另一个节点的过程。参见“[处理节点故障](/ch6#sec_replication_failover)”。
+Trong hệ thống đơn leader, đây là quá trình chuyển vai trò leader từ node này sang node khác. Xem “[Xử lý sự cố node](/ch6#sec_replication_failover)”.
 
-### 容错（fault-tolerant）
+### chịu lỗi (fault-tolerant)
 
-出现故障（如机器崩溃、链路故障）后仍可自动恢复。参见“[可靠性与容错](/ch2#sec_introduction_reliability)”。
+Có thể tự động phục hồi khi có sự cố (ví dụ máy sập hoặc đường truyền hỏng). Xem “[Độ tin cậy và khả năng chịu lỗi](/ch2#sec_introduction_reliability)”.
 
-### 流量控制（flow control）
+### kiểm soát luồng (flow control)
 
-见 *backpressure*。
+Xem *backpressure*.
 
-### 追随者（follower）
+### follower
 
-不直接接收客户端写入、仅应用来自领导者的变更的副本。也称 *secondary*、*read replica* 或 *hot standby*。参见“[单主复制](/ch6#sec_replication_leader)”。
+Replica không trực tiếp nhận thao tác ghi từ client mà chỉ áp dụng các thay đổi nhận từ leader. Còn gọi là *secondary*, *read replica* hoặc *hot standby*. Xem “[Sao chép đơn leader](/ch6#sec_replication_leader)”.
 
-### 全文检索（full-text search）
+### tìm kiếm toàn văn (full-text search)
 
-按任意关键词搜索文本，通常支持近似拼写、同义词等能力。全文索引是支持此类查询的一种 *secondary index*。参见“[全文检索](/ch4#sec_storage_full_text)”。
+Tìm văn bản theo từ khóa tùy ý, thường kèm các tính năng như khớp từ viết gần giống hoặc từ đồng nghĩa. Chỉ mục toàn văn là một loại *chỉ mục phụ* (*secondary index*) hỗ trợ những truy vấn như vậy. Xem “[Tìm kiếm toàn văn](/ch4#sec_storage_full_text)”.
 
-### 图（graph）
+### đồ thị (graph)
 
-由 *vertices*（可引用对象，也称 *nodes* 或 *entities*）和 *edges*（顶点间连接，也称 *relationships* 或 *arcs*）组成的数据结构。参见“[图数据模型](/ch3#sec_datamodels_graph)”。
+Cấu trúc dữ liệu gồm các *đỉnh* (*vertex*; những thứ có thể tham chiếu tới, còn gọi là *node* hoặc *entity*) và các *cạnh* (*edge*; kết nối giữa các đỉnh, còn gọi là *relationship* hoặc *arc*). Xem “[Mô hình dữ liệu đồ thị](/ch3#sec_datamodels_graph)”.
 
-### 哈希（hash）
+### hash
 
-把输入映射成看似随机数字的函数。相同输入总得相同输出；不同输入通常输出不同，但也可能碰撞（*collision*）。参见“[按键的哈希分片](/ch7#sec_sharding_hash)”。
+Hàm biến đầu vào thành một con số trông có vẻ ngẫu nhiên. Cùng đầu vào luôn cho cùng kết quả; hai đầu vào khác nhau thường cho kết quả khác nhau, nhưng vẫn có thể đụng độ (*collision*). Xem “[Sharding theo hash của khóa](/ch7#sec_sharding_hash)”.
 
-### 幂等（idempotent）
+### idempotent
 
-可安全重试的操作：执行多次与执行一次效果相同。参见“[幂等性](/ch12#sec_stream_idempotence)”。
+Mô tả thao tác có thể thử lại an toàn: thực hiện nhiều lần có tác dụng giống như thực hiện một lần. Xem “[Idempotence](/ch12#sec_stream_idempotence)”.
 
-### 索引（index）
+### chỉ mục (index)
 
-一种可高效检索“某字段取某值”的记录的数据结构。参见“[OLTP 系统的存储与索引](/ch4#sec_storage_oltp)”。
+Cấu trúc dữ liệu giúp tìm hiệu quả các bản ghi có một giá trị nhất định ở một trường nhất định. Xem “[Lưu trữ và chỉ mục cho hệ thống OLTP](/ch4#sec_storage_oltp)”.
 
-### 隔离性（isolation）
+### cô lập (isolation)
 
-在事务语境下，并发事务相互干扰的程度。*Serializable* 最强，也常用更弱隔离级别。参见“[隔离性](/ch8#sec_transactions_acid_isolation)”。
+Trong ngữ cảnh giao dịch, mức độ mà các giao dịch chạy đồng thời có thể gây nhiễu lẫn nhau. Mức *serializable* mạnh nhất, nhưng các mức cô lập yếu hơn cũng được dùng phổ biến. Xem “[Tính cô lập](/ch8#sec_transactions_acid_isolation)”.
 
-### 连接（join）
+### phép nối (join)
 
-把具有关联关系的记录拼在一起。常见于一个记录引用另一个记录（外键、文档引用、图边）时，查询需要取到被引用对象。参见“[规范化、反规范化与连接](/ch3#sec_datamodels_normalization)”和“[JOIN 与 GROUP BY](/ch11#sec_batch_join)”。
+Ghép các bản ghi có điểm chung lại với nhau. Thường gặp khi một bản ghi tham chiếu đến bản ghi khác (khóa ngoại, tham chiếu tài liệu, cạnh trong đồ thị) và truy vấn cần lấy bản ghi được tham chiếu. Xem “[Chuẩn hóa, phi chuẩn hóa và phép nối](/ch3#sec_datamodels_normalization)” và “[JOIN và GROUP BY](/ch11#sec_batch_join)”.
 
-### 领导者（leader）
+### leader
 
-当数据或服务跨多个节点复制时，被指定为可接受写入的副本。可通过协议选举或管理员指定。也称 *primary* 或 *source*。参见“[单主复制](/ch6#sec_replication_leader)”。
+Khi dữ liệu hoặc dịch vụ được sao chép trên nhiều node, leader là replica được chỉ định để nhận thao tác ghi. Leader có thể được bầu qua một giao thức, hoặc do quản trị viên chọn. Còn gọi là *primary* hoặc *source*. Xem “[Sao chép đơn leader](/ch6#sec_replication_leader)”.
 
-### 线性一致（linearizable）
+### linearizable
 
-表现得像系统里只有一份数据副本，且由原子操作更新。参见“[线性一致性](/ch10#sec_consistency_linearizability)”。
+Hành xử như thể hệ thống chỉ có một bản sao dữ liệu duy nhất, được cập nhật bằng các thao tác nguyên tử. Xem “[Linearizability](/ch10#sec_consistency_linearizability)”.
 
-### 局部性（locality）
+### tính cục bộ (locality)
 
-一种性能优化：把经常被一起访问的数据放在一起。参见“[读写的数据局部性](/ch3#sec_datamodels_document_locality)”。
+Một kỹ thuật tối ưu hiệu năng: đặt các dữ liệu thường được cần cùng lúc ở gần nhau. Xem “[Tính cục bộ của dữ liệu khi đọc và ghi](/ch3#sec_datamodels_document_locality)”.
 
-### 锁（lock）
+### khóa (lock)
 
-保证同一时刻只有一个线程/节点/事务访问某资源的机制；其他访问者需等待锁释放。参见“[两阶段锁定（2PL）](/ch8#sec_transactions_2pl)”和“[分布式锁和租约](/ch9#sec_distributed_lock_fencing)”。
+Cơ chế bảo đảm tại mỗi thời điểm chỉ một thread, node hoặc giao dịch được truy cập một tài nguyên; những bên khác phải chờ đến khi khóa được nhả. Xem “[Khóa hai pha (2PL)](/ch8#sec_transactions_2pl)” và “[Khóa phân tán và lease](/ch9#sec_distributed_lock_fencing)”.
 
-### 日志（log）
+### log
 
-只追加写入的数据文件。*WAL* 用于崩溃恢复（参见“[使 B 树可靠](/ch4#sec_storage_btree_wal)”）；*log-structured* 存储把日志作为主存储格式（参见“[日志结构存储](/ch4#sec_storage_log_structured)”）；*replication log* 用于将写入从领导者复制到追随者（参见“[单主复制](/ch6#sec_replication_leader)”）；*event log* 可表示数据流（参见“[基于日志的消息代理](/ch12#sec_stream_log) ”）。
+Tệp dữ liệu chỉ ghi nối thêm (append-only). *Write-ahead log* (WAL) dùng để phục hồi sau sập máy (xem “[Làm cho B-tree đáng tin cậy](/ch4#sec_storage_btree_wal)”); storage engine *log-structured* dùng log làm định dạng lưu trữ chính (xem “[Lưu trữ theo cấu trúc log](/ch4#sec_storage_log_structured)”); *replication log* dùng để chép thao tác ghi từ leader sang follower (xem “[Sao chép đơn leader](/ch6#sec_replication_leader)”); còn *event log* có thể biểu diễn một luồng dữ liệu (xem “[Message broker dựa trên log](/ch12#sec_stream_log)”).
 
-### 物化（materialize）
+### vật chất hóa (materialize)
 
-把计算结果提前算出并写下来，而不是按需即时计算。参见“[事件溯源与 CQRS](/ch3#sec_datamodels_events)”。
+Tính toán trước và ghi ra kết quả, thay vì tính tức thời khi có yêu cầu. Xem “[Event sourcing và CQRS](/ch3#sec_datamodels_events)”.
 
-### 节点（node）
+### node
 
-运行在某台计算机上的软件实例，通过网络与其他节点协作完成任务。
+Một thể hiện của phần mềm chạy trên một máy tính, giao tiếp với các node khác qua mạng để cùng hoàn thành một tác vụ.
 
-### 规范化（normalized）
+### chuẩn hóa (normalized)
 
-数据结构中尽量避免冗余与重复。规范化数据库里某数据变化时通常只改一处，不需多处同步。参见“[规范化、反规范化与连接](/ch3#sec_datamodels_normalization)”。
+Được cấu trúc sao cho không có dư thừa hay trùng lặp. Trong cơ sở dữ liệu chuẩn hóa, khi một dữ liệu thay đổi thì thường chỉ cần sửa ở một chỗ, không phải đồng bộ nhiều bản sao. Xem “[Chuẩn hóa, phi chuẩn hóa và phép nối](/ch3#sec_datamodels_normalization)”.
 
 ### OLAP
 
-Online Analytic Processing（在线分析处理）：典型访问模式是对大量记录做聚合（如 count/sum/avg）。参见“[分析型与事务型系统](/ch1#sec_introduction_analytics)”。
+Online Analytic Processing (xử lý phân tích trực tuyến): kiểu truy cập đặc trưng bởi việc tổng hợp (như count, sum, avg) trên một lượng lớn bản ghi. Xem “[Hệ thống phân tích và hệ thống tác nghiệp](/ch1#sec_introduction_analytics)”.
 
 ### OLTP
 
-Online Transaction Processing（在线事务处理）：典型访问模式是快速读写少量记录，通常按键索引。参见“[分析型与事务型系统](/ch1#sec_introduction_analytics)”。
+Online Transaction Processing (xử lý giao dịch trực tuyến): kiểu truy cập đặc trưng bởi các truy vấn nhanh đọc hoặc ghi một số ít bản ghi, thường được lập chỉ mục theo khóa. Xem “[Hệ thống phân tích và hệ thống tác nghiệp](/ch1#sec_introduction_analytics)”.
 
-### 分片（sharding）
+### sharding
 
-把单机装不下的大数据集或计算拆成更小部分并分散到多台机器上。也称 *partitioning*。参见[第 7 章](/ch7#ch_sharding)。
+Chia một tập dữ liệu hoặc một khối tính toán quá lớn so với một máy thành các phần nhỏ hơn và phân tán lên nhiều máy. Còn gọi là *partitioning*. Xem [Chương 7](/ch7#ch_sharding).
 
 <a id="百分位percentile"></a>
 
-### 分位数（percentile）
+### phân vị (percentile)
 
-通过统计多少值高于/低于某阈值来描述分布。例如某时段 95 分位响应时间为 *t*，表示 95% 请求耗时小于 *t*，5% 更长。参见“[描述性能](/ch2#sec_introduction_percentiles)”。
+Cách mô tả phân bố giá trị bằng việc đếm bao nhiêu giá trị cao hơn hoặc thấp hơn một ngưỡng. Ví dụ, thời gian phản hồi phân vị 95 trong một khoảng thời gian là *t* nghĩa là 95% yêu cầu hoàn tất trong chưa đầy *t* và 5% mất lâu hơn. Xem “[Mô tả hiệu năng](/ch2#sec_introduction_percentiles)”.
 
-### 主键（primary key）
+### khóa chính (primary key)
 
-唯一标识一条记录的值（通常为数字或字符串）。在很多应用中由系统在创建时生成（顺序或随机），而非用户手工指定。另见 *secondary index*。
+Giá trị (thường là số hoặc chuỗi) định danh duy nhất một bản ghi. Trong nhiều ứng dụng, khóa chính do hệ thống sinh khi tạo bản ghi (tuần tự hoặc ngẫu nhiên) chứ không do người dùng tự đặt. Xem thêm *secondary index*.
 
 <a id="法定票数quorum"></a>
 
-### 法定人数（quorum）
+### quorum
 
-一个操作被判定成功前所需的最少投票节点数。参见“[读写仲裁](/ch6#sec_replication_quorum_condition)”。
+Số node tối thiểu phải bỏ phiếu cho một thao tác thì thao tác đó mới được coi là thành công. Xem “[Đọc và ghi quorum](/ch6#sec_replication_quorum_condition)”.
 
-### 再平衡（rebalance）
+### cân bằng lại (rebalance)
 
-为均衡负载，把数据或服务从一个节点迁移到另一个节点。参见“[键值数据的分片](/ch7#sec_sharding_key_value)”。
+Di chuyển dữ liệu hoặc dịch vụ từ node này sang node khác để phân bổ tải đồng đều. Xem “[Sharding dữ liệu khóa-giá trị](/ch7#sec_sharding_key_value)”.
 
-### 复制（replication）
+### sao chép (replication)
 
-在多个节点（*replicas*）上保存同一份数据，以便部分节点不可达时仍可访问。参见[第 6 章](/ch6#ch_replication)。
+Lưu cùng một dữ liệu trên nhiều node (các *replica*) để dữ liệu vẫn truy cập được khi một số node không liên lạc được. Xem [Chương 6](/ch6#ch_replication).
 
-### 模式（schema）
+### schema
 
-对数据结构（字段、类型等）的描述。数据是否符合模式可在生命周期不同阶段检查（参见“[文档模型中的模式灵活性](/ch3#sec_datamodels_schema_flexibility)”），模式也可随时间演进（参见[第 5 章](/ch5#ch_encoding)）。
+Mô tả cấu trúc của dữ liệu, gồm các trường và kiểu dữ liệu. Việc dữ liệu có khớp schema hay không có thể được kiểm tra ở nhiều thời điểm trong vòng đời dữ liệu (xem “[Tính linh hoạt của schema trong mô hình tài liệu](/ch3#sec_datamodels_schema_flexibility)”), và schema cũng có thể thay đổi theo thời gian (xem [Chương 5](/ch5#ch_encoding)).
 
-### 二级索引（secondary index）
+### chỉ mục phụ (secondary index)
 
-与主存储并行维护的附加结构，用于高效检索满足某类条件的记录。参见“[多列索引与二级索引](/ch4#sec_storage_index_multicolumn)”和“[分片与二级索引](/ch7#sec_sharding_secondary_indexes)”。
+Cấu trúc bổ sung được duy trì song song với kho lưu trữ chính, cho phép tìm hiệu quả các bản ghi thỏa một loại điều kiện nào đó. Xem “[Chỉ mục nhiều cột và chỉ mục phụ](/ch4#sec_storage_index_multicolumn)” và “[Sharding và chỉ mục phụ](/ch7#sec_sharding_secondary_indexes)”.
 
-### 可串行化（serializable）
+### serializable
 
-一种 *isolation* 保证：多个事务并发执行时，行为等价于某个串行顺序逐个执行。参见“[可串行化](/ch8#sec_transactions_serializability)”。
+Một bảo đảm *cô lập*: khi nhiều giao dịch chạy đồng thời, kết quả giống như chúng được thực thi lần lượt từng giao dịch theo một thứ tự tuần tự nào đó. Xem “[Serializable](/ch8#sec_transactions_serializability)”.
 
-### 无共享（shared-nothing）
+### shared-nothing
 
-一种架构：独立节点（各自 CPU、内存、磁盘）通过普通网络连接；相对的是共享内存或共享磁盘架构。参见“[共享内存、共享磁盘与无共享架构](/ch2#sec_introduction_shared_nothing)”。
+Kiến trúc trong đó các node độc lập (mỗi node có CPU, bộ nhớ và đĩa riêng) nối với nhau qua mạng thông thường; đối lập với kiến trúc chia sẻ bộ nhớ hoặc chia sẻ đĩa. Xem “[Kiến trúc chia sẻ bộ nhớ, chia sẻ đĩa và shared-nothing](/ch2#sec_introduction_shared_nothing)”.
 
-### 偏斜（skew）
+### lệch tải (skew)
 
-1. 分片负载不均：某些分片请求/数据很多，另一些很少。也称 *hot spots*。参见“[倾斜的工作负载与缓解热点](/ch7#sec_sharding_skew)”。
-2. 一种时序异常，导致事件呈现为非预期的非顺序。参见“[快照隔离与可重复读](/ch8#sec_transactions_snapshot_isolation)”中的读偏差、“[写偏差与幻读](/ch8#sec_transactions_write_skew)”中的写偏差、以及“[用于事件排序的时间戳](/ch9#sec_distributed_lww)”中的时钟偏斜。
+1. Tải không đều giữa các shard: một số shard có rất nhiều yêu cầu hoặc dữ liệu, số khác thì rất ít. Còn gọi là *hot spot*. Xem “[Khối lượng công việc lệch và giảm nhẹ hot spot](/ch7#sec_sharding_skew)”.
+2. Một dị thường về thời gian khiến các sự kiện xuất hiện theo thứ tự không tuần tự, ngoài dự kiến. Xem *read skew* trong “[Snapshot isolation và repeatable read](/ch8#sec_transactions_snapshot_isolation)”, *write skew* trong “[Write skew và phantom](/ch8#sec_transactions_write_skew)”, và *clock skew* trong “[Timestamp để sắp xếp sự kiện](/ch9#sec_distributed_lww)”.
 
-### 脑裂（split brain）
+### split brain
 
-两个节点同时认为自己是领导者，可能破坏系统保证。参见“[处理节点故障](/ch6#sec_replication_failover)”和“[多数派原则](/ch9#sec_distributed_majority)”。
+Tình huống hai node cùng lúc tin rằng mình là leader, có thể phá vỡ các bảo đảm của hệ thống. Xem “[Xử lý sự cố node](/ch6#sec_replication_failover)” và “[Nguyên tắc đa số](/ch9#sec_distributed_majority)”.
 
-### 存储过程（stored procedure）
+### thủ tục lưu trữ (stored procedure)
 
-把事务逻辑编码到数据库服务器端执行，使事务过程中无需与客户端来回通信。参见“[实际串行执行](/ch8#sec_transactions_serial)”。
+Cách mã hóa logic của giao dịch để nó được thực thi hoàn toàn trên máy chủ cơ sở dữ liệu, không cần qua lại với client trong lúc giao dịch chạy. Xem “[Thực thi tuần tự thực sự](/ch8#sec_transactions_serial)”.
 
-### 流处理（stream process）
+### xử lý luồng (stream process)
 
-持续运行的计算：消费无穷事件流并产出结果。参见[第 12 章](/ch12#ch_stream)。
+Phép tính chạy liên tục, nhận vào một luồng sự kiện không bao giờ kết thúc và suy ra kết quả từ đó. Xem [Chương 12](/ch12#ch_stream).
 
-### 同步（synchronous）
+### đồng bộ (synchronous)
 
-*asynchronous* 的反义词。
+Trái nghĩa với *bất đồng bộ* (*asynchronous*).
 
 <a id="权威记录系统system-of-record"></a>
 
-### 记录系统（system of record）
+### hệ thống ghi nhận gốc (system of record)
 
-持有某类数据的权威版本的系统，也称 *权威数据源*（*source of truth*）。数据变更首先写入这里，其他数据集可由其派生。参见“[记录系统与衍生数据](/ch1#sec_introduction_derived)”。
+Hệ thống giữ phiên bản chính, có thẩm quyền của một loại dữ liệu, còn gọi là *nguồn chân lý* (*source of truth*). Mọi thay đổi được ghi vào đây trước, và các tập dữ liệu khác có thể được dẫn xuất từ nó. Xem “[Hệ thống ghi nhận gốc và dữ liệu dẫn xuất](/ch1#sec_introduction_derived)”.
 
-### 超时（timeout）
+### timeout
 
-最简单的故障检测方式之一：在一定时间内未收到响应即判定超时。但无法确定是远端节点故障还是网络问题导致。参见“[超时和无界延迟](/ch9#sec_distributed_queueing)”。
+Một trong những cách đơn giản nhất để phát hiện sự cố: coi là lỗi nếu không nhận được phản hồi trong một khoảng thời gian nhất định. Tuy nhiên ta không thể biết nguyên nhân là node ở xa gặp sự cố hay mạng có vấn đề. Xem “[Timeout và độ trễ không giới hạn](/ch9#sec_distributed_queueing)”.
 
-### 全序（total order）
+### thứ tự toàn phần (total order)
 
-一种可比较关系（如时间戳），任意两者都能判定大小。若存在不可比较元素，则称 *partial order*（偏序）。
+Cách so sánh (ví dụ timestamp) cho phép luôn xác định được trong hai thứ cái nào lớn hơn, cái nào nhỏ hơn. Nếu có những phần tử không so sánh được với nhau thì gọi là *partial order* (thứ tự bán phần).
 
-### 事务（transaction）
+### giao dịch (transaction)
 
-把多次读写封装为一个逻辑单元，以简化错误处理与并发问题。参见[第 8 章](/ch8#ch_transactions)。
+Gom nhiều thao tác đọc và ghi thành một đơn vị logic, nhằm đơn giản hóa việc xử lý lỗi và các vấn đề đồng thời. Xem [Chương 8](/ch8#ch_transactions).
 
-### 两阶段提交（two-phase commit, 2PC）
+### commit hai pha (two-phase commit, 2PC)
 
-保证多个数据库节点对同一事务要么都 *atomically* 提交、要么都中止的算法。参见“[两阶段提交（2PC）](/ch8#sec_transactions_2pc)”。
+Thuật toán bảo đảm nhiều node cơ sở dữ liệu hoặc cùng commit *nguyên tử* (*atomically*) một giao dịch, hoặc cùng hủy nó. Xem “[Commit hai pha (2PC)](/ch8#sec_transactions_2pc)”.
 
-### 两阶段锁（two-phase locking, 2PL）
+### khóa hai pha (two-phase locking, 2PL)
 
-实现 *serializable isolation* 的算法：事务对读写数据加锁并持有到事务结束。参见“[两阶段锁定（2PL）](/ch8#sec_transactions_2pl)”。
+Thuật toán hiện thực *cô lập serializable*: giao dịch khóa mọi dữ liệu nó đọc hoặc ghi và giữ khóa đến khi giao dịch kết thúc. Xem “[Khóa hai pha (2PL)](/ch8#sec_transactions_2pl)”.
 
-### 无界（unbounded）
+### không giới hạn (unbounded)
 
-没有已知上限或大小。与 *bounded* 相反。
+Không có giới hạn trên hay kích thước đã biết. Trái nghĩa với *có giới hạn* (*bounded*).

@@ -1,6 +1,4 @@
 ---
-draft: true
-book_status: draft
 translationKey: ddia-v2-colophon
 title: Lời kết
 book_kind: colophon
@@ -8,35 +6,35 @@ weight: 600
 breadcrumbs: false
 ---
 
-## 关于作者
+## Về các tác giả
 
-**Martin Kleppmann** 是英国剑桥大学副教授，教授分布式系统与密码学协议。2017 年出版的《设计数据密集型应用》第一版确立了他在数据系统领域的权威地位；他在分布式系统方面的研究也推动了 local-first 软件运动。此前他曾在 LinkedIn、Rapportive 等互联网公司担任软件工程师和创业者，负责大规模数据基础设施。
+**Martin Kleppmann** là Phó Giáo sư tại Đại học Cambridge, Anh, nơi ông giảng dạy về hệ thống phân tán và các giao thức mật mã. Ấn bản đầu tiên của *Designing Data-Intensive Applications* năm 2017 đã khẳng định vị thế của ông trong lĩnh vực hệ thống dữ liệu; nghiên cứu của ông về hệ thống phân tán cũng góp phần khởi đầu phong trào phần mềm local-first. Trước đó, ông từng là kỹ sư phần mềm và nhà khởi nghiệp tại các công ty internet như LinkedIn và Rapportive, nơi ông làm việc với hạ tầng dữ liệu quy mô lớn.
 
-**Chris Riccomini** 是软件工程师、创业投资人和作者，拥有 15 年以上在 PayPal、LinkedIn、WePay 的工作经验。他运营 Materialized View Capital，专注于基础设施初创企业投资；同时也是 Apache Samza 与 SlateDB 的共同创造者，并合著了 *The Missing README: A Guide for the New Software Engineer*。
+**Chris Riccomini** là kỹ sư phần mềm, nhà đầu tư khởi nghiệp và tác giả, với hơn 15 năm kinh nghiệm tại PayPal, LinkedIn và WePay. Ông điều hành Materialized View Capital, chuyên đầu tư vào các công ty khởi nghiệp về hạ tầng. Ông cũng là đồng tác giả của Apache Samza và SlateDB, đồng thời là đồng tác giả cuốn *The Missing README: A Guide for the New Software Engineer*.
 
 ![](http://martin.kleppmann.com/2017/03/ddia-poster.jpg)
 
-## 关于译者
+## Về người dịch
 
-[**冯若航**](https://vonng.com)，网名 [@Vonng](https://github.com/Vonng)。
-PostgreSQL 专家，数据库老司机，云计算泥石流。
-PostgreSQL 发行版 [**Pigsty**](https://pgsty.com) 作者与创始人。
-架构师，DBA，全栈工程师 @ TanTan，Alibaba，Apple。
-独立开源贡献者，[GitStar Ranking 585](https://gitstar-ranking.com/Vonng)，[国区活跃 Top20](https://committers.top/china)。
-[DDIA](https://ddia.pigsty.io) / [PG Internal](https://pgint.vonng.com) 中文版译者，数据库/云计算 KOL。
+[**冯若航**](https://vonng.com), biệt danh [@Vonng](https://github.com/Vonng).
+Chuyên gia PostgreSQL, dân cơ sở dữ liệu lâu năm, "lũ bùn" của điện toán đám mây.
+Tác giả và người sáng lập bản phân phối PostgreSQL [**Pigsty**](https://pgsty.com).
+Kiến trúc sư, DBA, kỹ sư full-stack tại TanTan, Alibaba, Apple.
+Cộng tác viên mã nguồn mở độc lập, [GitStar Ranking 585](https://gitstar-ranking.com/Vonng), [Top 20 hoạt động tại Trung Quốc](https://committers.top/china).
+Người dịch bản tiếng Trung của [DDIA](https://ddia.pigsty.io) / [PG Internal](https://pgint.vonng.com), KOL về cơ sở dữ liệu/điện toán đám mây.
 
 
 
-## 后记
+## Lời kết
 
-《设计数据密集型应用》封面上的动物是印度野猪（*Sus scrofa cristatus*），它是在印度、缅甸、尼泊尔、斯里兰卡和泰国发现的一种野猪的亚种。与欧洲野猪不同，它们有更高的背部鬃毛，没有体表绒毛，以及更大更直的头骨。
+Con vật trên bìa sách *Designing Data-Intensive Applications* là lợn rừng Ấn Độ (*Sus scrofa cristatus*), một phân loài lợn rừng sống ở Ấn Độ, Myanmar, Nepal, Sri Lanka và Thái Lan. Chúng khác lợn rừng châu Âu ở chỗ có bờm lưng cao hơn, không có lớp lông tơ bên dưới, và hộp sọ lớn hơn, thẳng hơn.
 
-印度野猪的被毛呈灰色或黑色，脊背上有硬鬃毛。雄性长有突出的犬齿（獠牙，*tushes*），用来与对手战斗或抵御掠食者。雄性比雌性大，这种野猪平均肩高 33-35 英寸，体重 200-300 磅。它们的天敌包括熊、老虎和各种大型猫科动物。
+Lợn rừng Ấn Độ có bộ lông màu xám hoặc đen, với những sợi lông cứng chạy dọc sống lưng. Con đực có răng nanh nhô ra (gọi là *tushes*), dùng để chiến đấu với đối thủ hoặc chống lại kẻ săn mồi. Con đực lớn hơn con cái; trung bình loài này cao 33–35 inch tính đến vai và nặng 200–300 pound. Thiên địch tự nhiên của chúng gồm gấu, hổ và nhiều loài mèo lớn.
 
-这些动物夜行且杂食 —— 它们吃各种各样的东西，包括根、昆虫、腐肉、坚果、浆果和小动物。野猪也常翻拱垃圾堆和农田，造成大量破坏，因此遭到农民的敌视。它们每天需要摄入 4,000 ~ 4,500 卡路里的能量。野猪有发达的嗅觉，这有助于寻找地下植物和穴居动物。然而，它们的视力很差。
+Những con vật này hoạt động về đêm và ăn tạp: chúng ăn rất nhiều thứ, gồm rễ cây, côn trùng, xác thối, các loại hạt, quả mọng và động vật nhỏ. Lợn rừng cũng nổi tiếng với việc lục lọi bãi rác và ruộng đồng, gây ra nhiều thiệt hại và bị nông dân thù ghét. Chúng cần ăn 4.000–4.500 calo mỗi ngày. Lợn rừng có khứu giác phát triển, giúp chúng tìm thực vật dưới đất và các loài động vật đào hang. Tuy nhiên, thị lực của chúng kém.
 
-野猪在人类文化中一直具有重要意义。在印度教传说中，野猪是毗湿奴神的化身。在古希腊的丧葬纪念碑中，它是一个勇敢失败者的象征（与胜利的狮子相反）。由于它的侵略，它被描绘在斯堪的纳维亚、日耳曼和盎格鲁撒克逊战士的盔甲和武器上。在中国十二生肖中，它象征着决心和急躁。
+Lợn rừng từ lâu đã có ý nghĩa quan trọng trong văn hóa loài người. Trong truyền thuyết Hindu, lợn rừng là một hóa thân của thần Vishnu. Trên các tượng đài tang lễ của Hy Lạp cổ đại, nó là biểu tượng của một kẻ thua cuộc dũng cảm (trái ngược với sư tử chiến thắng). Do tính hung hãn, nó được khắc trên áo giáp và vũ khí của các chiến binh Scandinavia, Germanic và Anglo-Saxon. Trong mười hai con giáp của Trung Quốc, nó tượng trưng cho sự quyết tâm và tính nóng nảy.
 
-O'Reilly 封面上的许多动物都受到威胁，这些动物对世界都很重要。要了解有关如何提供帮助的更多信息，请访问 animals.oreilly.com。
+Nhiều loài vật trên bìa sách của O'Reilly đang bị đe dọa; tất cả đều quan trọng đối với thế giới. Để tìm hiểu thêm về cách bạn có thể giúp đỡ, hãy truy cập *animals.oreilly.com*.
 
-封面图片来自 Shaw's Zoology。封面字体是 URW Typewriter 和 Guardian Sans。文字字体是 Adobe Minion Pro；图中的字体是 Adobe Myriad Pro；标题字体是 Adobe Myriad Condensed；代码字体是 Dalton Maag 的 Ubuntu Mono。
+Hình bìa lấy từ *Zoology* của Shaw. Phông chữ bìa là URW Typewriter và Guardian Sans. Phông chữ nội dung là Adobe Minion Pro; phông chữ trong các sơ đồ là Adobe Myriad Pro; phông chữ tiêu đề là Adobe Myriad Condensed; và phông chữ mã là Ubuntu Mono của Dalton Maag.
