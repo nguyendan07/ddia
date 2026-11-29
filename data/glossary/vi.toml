@@ -3797,3 +3797,25 @@ note = "Đổi tập node tham gia thuật toán đồng thuận."
 en = "hybrid logical clock"
 vi = "đồng hồ logic lai"
 abbr = "HLC"
+
+[[term]]
+en = "job orchestration"
+vi = "điều phối job"
+
+[[term]]
+en = "functional programming"
+vi = "lập trình hàm"
+
+[[term]]
+en = "group by"
+vi = "gom nhóm"
+ctx = "SQL GROUP BY"
+note = "Cùng nghĩa với 'grouping'; dùng khi nói thao tác GROUP BY."
+
+[[term]]
+en = "ad hoc query"
+vi = "truy vấn ad hoc"
+
+[[term]]
+en = "embedding"
+vi = "vector nhúng"
